@@ -1648,6 +1648,61 @@ img {
     display: none;
 }
 
+.portfolio-item[data-id="p7"],
+.portfolio-item[data-id="p8"] {
+    background-position: center top, center;
+}
+
+.portfolio-item[data-id="p7"]::before,
+.portfolio-item[data-id="p8"]::before {
+    background: linear-gradient(180deg, transparent 25%, rgba(0, 0, 0, 0.88) 58%);
+}
+
+/* Nestes cards o botão "Ver projeto" fica no texto e só aparece no hover,
+   como o selo da Fort Alimentos e do Toninho. */
+.portfolio-item[data-id="p7"]::after,
+.portfolio-item[data-id="p8"]::after {
+    content: none;
+}
+
+.portfolio-item[data-id="p7"] .portfolio-action,
+.portfolio-item[data-id="p8"] .portfolio-action {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.portfolio-item[data-id="p7"]:hover .portfolio-action,
+.portfolio-item[data-id="p8"]:hover .portfolio-action,
+.portfolio-item[data-id="p7"]:focus-visible .portfolio-action,
+.portfolio-item[data-id="p8"]:focus-visible .portfolio-action {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Em telas de toque não existe hover: o botão fica sempre visível. */
+@media (hover: none) {
+    .portfolio-item[data-id="p7"] .portfolio-action,
+    .portfolio-item[data-id="p8"] .portfolio-action {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .portfolio-item[data-id="p7"],
+    .portfolio-item[data-id="p8"] {
+        min-height: 500px;
+        background-image: var(--cover-image), linear-gradient(#070707, #070707);
+        background-size: 100% auto, auto;
+    }
+
+    .portfolio-item[data-id="p7"]::before,
+    .portfolio-item[data-id="p8"]::before {
+        background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.9) 55%);
+    }
+}
+
 /* PROCESS */
 .process-section {
     background:

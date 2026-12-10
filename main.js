@@ -26,8 +26,8 @@ const defaultData = {
         titulo: 'Quem somos',
         texto1: 'A PachBann nasceu em 2026 com a missão de transformar ideias e processos em soluções digitais funcionais. Desenvolvemos sites, sistemas web, aplicativos, automações, softwares personalizados, DevOps e produtos digitais sob medida para empresas que querem crescer com tecnologia.',
         texto2: 'Atendemos empresas em Sorocaba, São Paulo e Brasil com estratégia, desenvolvimento e acompanhamento técnico para criar produtos digitais modernos, rápidos e escaláveis.',
-        stat1Valor: '50',
-        stat2Valor: '100'
+        stat1Valor: '4',
+        stat2Valor: ''
     },
     features: [
         { id: 'f1', titulo: 'Estratégia digital', descricao: 'Planejamento técnico e comercial para transformar necessidades reais em soluções viáveis.' },
@@ -70,7 +70,25 @@ const defaultData = {
             descricao: 'Site institucional com sistema de agendamento para atendimento no gabinete, aproximando público e atendimento político.',
             cor: '#ef4444',
             link: 'https://toninhocorredor.vercel.app/',
-            imagem: '/portfolio/toninho-corredor-cover.jpg'
+            imagem: '/portfolio/toninho-corredor-cover.webp'
+        },
+        {
+            id: 'p7',
+            categoria: 'Automação comercial',
+            titulo: 'LeadRanker',
+            descricao: 'Ferramenta desktop de prospecção: busca empresas por cidade e nicho em dados públicos, calcula um score de prioridade, analisa o site de cada lead e exporta tudo para Excel.',
+            cor: '#f59e0b',
+            link: 'https://github.com/thesukinho291/LeadRanker',
+            imagem: '/portfolio/leadranker-cover.svg'
+        },
+        {
+            id: 'p8',
+            categoria: 'Acessibilidade',
+            titulo: 'MouthClick',
+            descricao: 'Controle do computador pela webcam: o nariz move o mouse e um gesto com a língua faz o clique, com visão computacional processada 100% no próprio computador.',
+            cor: '#38bdf8',
+            link: 'https://github.com/thesukinho291/MouthClick',
+            imagem: '/portfolio/mouthclick-cover.svg'
         }
     ],
     equipe: {
@@ -112,13 +130,33 @@ const requiredPortfolioProjects = [
         descricao: 'Site institucional com sistema de agendamento para atendimento no gabinete, aproximando público e atendimento político.',
         cor: '#ef4444',
         link: 'https://toninhocorredor.vercel.app/',
-        imagem: '/portfolio/toninho-corredor-cover.jpg'
+        imagem: '/portfolio/toninho-corredor-cover.webp'
+    },
+    {
+        id: 'p7',
+        categoria: 'Automação comercial',
+        titulo: 'LeadRanker',
+        descricao: 'Ferramenta desktop de prospecção: busca empresas por cidade e nicho em dados públicos, calcula um score de prioridade, analisa o site de cada lead e exporta tudo para Excel.',
+        cor: '#f59e0b',
+        link: 'https://github.com/thesukinho291/LeadRanker',
+        imagem: '/portfolio/leadranker-cover.svg'
+    },
+    {
+        id: 'p8',
+        categoria: 'Acessibilidade',
+        titulo: 'MouthClick',
+        descricao: 'Controle do computador pela webcam: o nariz move o mouse e um gesto com a língua faz o clique, com visão computacional processada 100% no próprio computador.',
+        cor: '#38bdf8',
+        link: 'https://github.com/thesukinho291/MouthClick',
+        imagem: '/portfolio/mouthclick-cover.svg'
     }
 ];
 
 const lockedPortfolioImages = {
     p5: '/portfolio/fort-alimentos-cover.jpg',
-    p6: '/portfolio/toninho-corredor-cover.jpg'
+    p6: '/portfolio/toninho-corredor-cover.webp',
+    p7: '/portfolio/leadranker-cover.svg',
+    p8: '/portfolio/mouthclick-cover.svg'
 };
 
 function withRequiredPortfolioItems(items) {
@@ -223,6 +261,9 @@ function applySeoContentDefaults(data) {
     const sobre = { ...(nextData.sobre || {}) };
     if (!sobre.texto1 || sobre.texto1.includes('PachBann Web Design nasceu')) sobre.texto1 = defaultData.sobre.texto1;
     if (!sobre.texto2 || sobre.texto2.includes('presença digital que converte')) sobre.texto2 = defaultData.sobre.texto2;
+    // Valores antigos de exemplo (50 projetos / 100% satisfação) saem do ar.
+    if (!sobre.stat1Valor || sobre.stat1Valor === '50') sobre.stat1Valor = defaultData.sobre.stat1Valor;
+    if (sobre.stat2Valor === '100') sobre.stat2Valor = '';
     nextData.sobre = { ...defaultData.sobre, ...sobre };
 
     const existingServices = Array.isArray(nextData.servicosItems) ? nextData.servicosItems : [];
@@ -353,8 +394,11 @@ function renderSobre() {
 
     const stat1 = document.querySelector('[data-editable="sobre"][data-field="stat1Valor"]');
     const stat2 = document.querySelector('[data-editable="sobre"][data-field="stat2Valor"]');
-    if (stat1) stat1.textContent = sobre.stat1Valor || '50';
-    if (stat2) stat2.textContent = sobre.stat2Valor || '100';
+    if (stat1) stat1.textContent = sobre.stat1Valor || defaultData.sobre.stat1Valor;
+    if (stat2) {
+        stat2.textContent = sobre.stat2Valor || '';
+        stat2.closest('.stat-item').hidden = !sobre.stat2Valor;
+    }
 }
 
 function renderFeatures() {
@@ -1288,11 +1332,11 @@ function renderSectionEditor() {
             </div>
             <div class="admin-field">
                 <label>Stat 1 (Projetos):</label>
-                <input type="number" data-section="sobre" data-field="stat1Valor" value="${siteData.sobre?.stat1Valor || '50'}">
+                <input type="number" data-section="sobre" data-field="stat1Valor" value="${siteData.sobre?.stat1Valor || ''}">
             </div>
             <div class="admin-field">
-                <label>Stat 2 (Satisfação %):</label>
-                <input type="number" data-section="sobre" data-field="stat2Valor" value="${siteData.sobre?.stat2Valor || '100'}">
+                <label>Stat 2 (Satisfação %, vazio = escondido):</label>
+                <input type="number" data-section="sobre" data-field="stat2Valor" value="${siteData.sobre?.stat2Valor || ''}">
             </div>
         `,
         servicos: () => `
