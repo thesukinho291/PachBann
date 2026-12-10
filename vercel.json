@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "pach-bann.vercel.app"
+        }
+      ],
+      "destination": "https://pachbann.com.br/:path*",
+      "permanent": true
+    }
+  ]
+}

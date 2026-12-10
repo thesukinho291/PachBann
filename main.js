@@ -631,7 +631,7 @@ function initScrollDrivenExperience() {
     const hasNativeScrollTimeline = CSS.supports?.('animation-timeline: scroll()') || CSS.supports?.('animation-timeline: --page');
     const progressBar = ensureScrollProgressBar();
     const revealTargets = getCinematicTargets();
-    const sectionScenes = Array.from(document.querySelectorAll('.hero, .scroll-story, #sobre, #servicos, #processo, #portfolio, #equipe, #contato'));
+    const sectionScenes = Array.from(document.querySelectorAll('.hero, #experiencia, #sobre, #servicos, #processo, #portfolio, #equipe, #contato'));
     let ticking = false;
     let animationFrame = null;
     let targetScrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -693,7 +693,6 @@ function initScrollDrivenExperience() {
             progressBar.style.transform = `scaleX(${progress})`;
         }
         updateHeroParallax(smoothScrollTop, reduceMotion);
-        updateSlideScenes(reduceMotion, smoothScrollTop);
 
         if (Math.abs(targetScrollTop - smoothScrollTop) > 0.45) {
             animationFrame = requestAnimationFrame(updateScrollEffects);
@@ -750,12 +749,7 @@ function getCinematicTargets() {
         '.team-card',
         '.contact-info',
         '.contact-form',
-        '.contact-cta',
-        '.story-slide h3',
-        '.story-slide .slide-kicker',
-        '.story-slide b',
-        '.story-slide i',
-        '.story-slide strong'
+        '.contact-cta'
     ].join(','))).filter(target => !target.closest('.admin-panel'));
 }
 
@@ -787,71 +781,6 @@ function updateHeroParallax(scrollTop, reduceMotion) {
     document.documentElement.style.setProperty('--hero-visual-y', `${visualY}px`);
     document.documentElement.style.setProperty('--hero-visual-rotate', `${visualRotate}deg`);
     document.documentElement.style.setProperty('--hero-scale', heroScale.toFixed(3));
-}
-
-function updateSlideScenes(reduceMotion, smoothScrollTop) {
-    const story = document.querySelector('.scroll-story');
-    const track = document.querySelector('.slide-track');
-    const slides = Array.from(document.querySelectorAll('.story-slide'));
-    const progressFill = document.querySelector('.slide-progress i');
-    const step = document.querySelector('.orbit-step');
-    const stage = document.querySelector('.slide-stage');
-
-    if (!story || !track || !slides.length) {
-        return;
-    }
-
-    const scrollSpan = Math.max(story.offsetHeight - window.innerHeight, 1);
-    const progress = Math.min(Math.max((smoothScrollTop - story.offsetTop) / scrollSpan, 0), 1);
-    const frame = scrollProgressToFrame(progress);
-    const viewportHeight = Math.max(stage.clientHeight - 42, 1);
-    const scrollDistance = Math.max(track.scrollHeight - viewportHeight, 0);
-    const trackY = -interpolateFrame(frame, [0, REMOTION_TIMELINE.durationSeconds * REMOTION_TIMELINE.fps], [0, scrollDistance], { easing: false });
-    const viewportCenter = -trackY + viewportHeight * 0.48;
-    let activeIndex = 0;
-    let closestDistance = Infinity;
-
-    track.style.transform = `translate3d(0, ${trackY}px, 0)`;
-
-    slides.forEach((slide, index) => {
-        const slideCenter = slide.offsetTop + slide.offsetHeight * 0.5;
-        const normalizedDistance = Math.abs(slideCenter - viewportCenter) / viewportHeight;
-        const localProgress = Math.min(normalizedDistance, 1);
-        const opacity = Math.max(0.46, 1 - normalizedDistance * 0.72);
-        const scale = interpolateFrame(localProgress, [0, 1], [1, 0.982], { asProgress: true });
-        const blur = interpolateFrame(localProgress, [0, 1], [0, 2.2], { asProgress: true });
-        const lift = interpolateFrame(localProgress, [0, 1], [0, 10], { asProgress: true });
-
-        if (normalizedDistance < closestDistance) {
-            closestDistance = normalizedDistance;
-            activeIndex = index;
-        }
-
-        slide.style.opacity = opacity.toFixed(3);
-        slide.style.transform = `translate3d(0, ${lift}px, 0) scale(${scale.toFixed(3)})`;
-        slide.style.filter = `blur(${blur.toFixed(2)}px)`;
-    });
-
-    slides.forEach((slide, index) => {
-        slide.classList.toggle('is-active', index === activeIndex);
-    });
-
-    if (stage) {
-        const stageMotion = reduceMotion ? 0.18 : 0.34;
-        const rotateX = interpolateFrame(frame, [0, 12 * REMOTION_TIMELINE.fps], [5, -3]) * stageMotion;
-        const rotateY = interpolateFrame(frame, [0, 12 * REMOTION_TIMELINE.fps], [-6, 6]) * stageMotion;
-        const scale = interpolateFrame(frame, [0, 12 * REMOTION_TIMELINE.fps], [0.985, 1.003]);
-        const z = interpolateFrame(frame, [0, 12 * REMOTION_TIMELINE.fps], [-16, 18]) * stageMotion;
-        stage.style.transform = `translateZ(${z}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${scale})`;
-    }
-
-    if (progressFill) {
-        progressFill.style.transform = `scaleX(${Math.max(progress, 1 / slides.length)})`;
-    }
-
-    if (step) {
-        step.textContent = String(activeIndex + 1).padStart(2, '0');
-    }
 }
 
 function scrollProgressToFrame(progress) {
