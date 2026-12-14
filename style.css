@@ -3439,7 +3439,7 @@ body {
     }
 }
 
-/* FUNDOS 3D (imagens geradas com o Codex) */
+/* FUNDOS 3D */
 .hero {
     background:
         linear-gradient(90deg, rgba(5, 5, 5, 0.96) 0%, rgba(5, 5, 5, 0.78) 42%, rgba(5, 5, 5, 0.35) 100%),
@@ -3466,7 +3466,7 @@ body {
     }
 }
 
-/* ===== PROCESSO: DO RASCUNHO AO SITE NO AR (gerado com o Codex, adaptado) ===== */
+/* ===== PROCESSO: DO RASCUNHO AO SITE NO AR ===== */
 .xp-story {
   --xp-lime:#d7ff7a; --xp-muted:#a1a1a6; --xp-line:#303032;
   position:relative; margin:0; padding:0; background:#080808; color:#f5f5f7;
@@ -3534,7 +3534,7 @@ body {
 .xp-step[data-xp="3"] .xp-folio span:first-child {background:#d7ff7a;color:#050505}
 .xp-step[data-xp="2"] .xp-face,.xp-step[data-xp="3"] .xp-face {fill:#1c1f1b}
 
-/* ===== MEDALHÃO 3D DO HERO (gerado com o Codex) ===== */
+/* ===== MEDALHÃO 3D DO HERO ===== */
 .h3d-stage {
     position: relative;
     isolation: isolate;
