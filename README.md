@@ -40,7 +40,7 @@ node server.js
 | `RESEND_API_KEY` | envio do e-mail de novo contato |
 | `CONTACT_TO_EMAIL` | quem recebe os contatos |
 | `CONTACT_FROM_EMAIL` | remetente usado na Resend |
-| `PORT` | porta do `server.js` (padrão 3000) |
+| `PORT` | porta do `server.js` local (padrão 3000) |
 
 Para conferir se o envio de e-mail está funcionando: `npm run resend:test`.
 
@@ -58,12 +58,12 @@ remotion/       composição do vídeo da home
 scripts/        teste de envio pela Resend
 index.html      página principal
 login.html      acesso ao painel
-server.js       servidor Node usado na VPS
+server.js       servidor Node para testar o build com as rotas de /api
 ```
 
 ## Deploy
 
-Cada push na `main` roda o workflow `.github/workflows/deploy.yml`: ele entra na VPS por SSH, atualiza o código, gera o build e reinicia o processo no PM2. O endereço antigo da Vercel (`pach-bann.vercel.app`) redireciona para `pachbann.com.br`.
+Na Vercel, com deploy automático a cada push na `main`. As funções da pasta `api/` rodam como funções serverless e as variáveis de ambiente ficam configuradas no painel da Vercel.
 
 Para regerar o vídeo da home:
 
